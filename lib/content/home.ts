@@ -111,7 +111,7 @@ export const offerSection = {
   steps: [
     {
       name: "Join now",
-      body: "Become a founding member for $99, before the price goes to $249. [TODO: confirm] one payment, or a Skool subscription?",
+      body: "Become a founding member for one payment of $99, before the price goes to $249. No subscription.",
     },
     {
       name: "Start January 1, 2027",
@@ -123,7 +123,7 @@ export const offerSection = {
     },
   ],
   perks: [
-    "[TODO: confirm] The founding price, kept for as long as you stay",
+    "Lifetime access to the course for one payment",
     "[TODO: confirm] A say in the curriculum while it's being built",
     "[TODO: confirm] First access to every new module",
   ],
