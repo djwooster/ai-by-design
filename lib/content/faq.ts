@@ -29,9 +29,9 @@ export const faq: Faq[] = [
     answer: "The course, the community and the live calls all live in Skool, so you join and pay there. One account for everything, and the app keeps you in the loop between calls.",
   },
   {
-    id: "courses",
-    question: "Are future courses included?",
-    answer: `Founding membership is one payment for lifetime access to ${offer.course}. Future courses will be sold separately, in the same Skool group.`,
+    id: "subscription",
+    question: "Is it a subscription?",
+    answer: `Not for founding members. One payment of $${offer.foundingPrice} gets you lifetime membership: ${offer.course}, every course I add after it, the community and the live calls. From January 1, 2027, new members pay $${offer.launchPrice} a month.`,
   },
   {
     id: "refund",

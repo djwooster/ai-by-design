@@ -90,7 +90,7 @@ export function Offer() {
                         <p className="mt-0.5 text-ui-sm text-fg-muted">{step.when}</p>
                       </div>
                       <p className="font-mono text-ui text-fg">
-                        {step.price !== null ? formatPrice(step.price) : "↑"}
+                        {step.price !== null ? `${formatPrice(step.price)}${step.per ?? ""}` : "↑"}
                       </p>
                     </div>
                   </li>

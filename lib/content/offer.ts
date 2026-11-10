@@ -1,6 +1,8 @@
 export type PriceStep = {
   label: string;
   price: number | null;
+  /** After the price, e.g. "/mo". */
+  per?: string;
   when: string;
   current?: boolean;
 };
@@ -16,8 +18,10 @@ export const offer = {
   /** The Skool checkout. Until it's set, every founding CTA points at the offer section. */
   checkoutUrl: "https://www.skool.com/ai-by-design/about" as string | null,
 
+  /** One payment for lifetime membership: this course, every future course, the community and the calls. */
   foundingPrice: 99,
-  launchPrice: 249,
+  /** Monthly, for everyone who joins from launch day. */
+  launchPrice: 79,
   currency: "USD",
   launchDate: "2027-01-01",
 
@@ -33,13 +37,13 @@ export const offer = {
   liveCallsPerWeek: 2,
 
   priceRoadmap: [
-    { label: "Founding", price: 99, when: "First 150 members", current: true },
-    { label: "Launch", price: 249, when: "Jan 1, 2027" },
-    { label: "Later", price: null, when: "Rising as the course grows" },
+    { label: "Founding", price: 99, when: "One payment · first 150 members", current: true },
+    { label: "Membership", price: 79, per: "/mo", when: "From Jan 1, 2027" },
   ] satisfies PriceStep[],
 
   includes: [
     "The self-paced course and community in Skool",
+    "Every future course, included for life",
     "2 live calls a week with DJ from Jan 1, 2027: Q&A, members' app reviews, live builds",
     "Every call recorded",
   ],
@@ -47,6 +51,11 @@ export const offer = {
   guarantee:
     "If the course doesn't launch, you get every dollar back. Once it does, you have 14 days to ask for a full refund, no questions asked.",
 };
+
+/** "$79/mo": the membership price after launch. */
+export function formatLaunchPrice() {
+  return `${formatPrice(offer.launchPrice)}/mo`;
+}
 
 export function formatPrice(amount: number) {
   return new Intl.NumberFormat("en-US", {

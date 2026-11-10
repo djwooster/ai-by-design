@@ -2,12 +2,12 @@
 
 import { motion } from "motion/react";
 import { ease } from "@/components/motion/tokens";
-import { formatPrice, offer } from "@/lib/content/offer";
+import { formatLaunchPrice, formatPrice, offer } from "@/lib/content/offer";
 
 /**
  * The founding price moment: as it scrolls into view, a line draws across the
  * launch price, then the founding price settles in beside it out of a soft
- * blur. Runs once.
+ * blur. Runs once. Founding is one payment; the struck price is the monthly one.
  */
 export function PriceStrike() {
   return (
@@ -33,7 +33,7 @@ export function PriceStrike() {
       </motion.p>
       <div className="pb-1.5">
         <p className="relative inline-block text-ui text-fg-muted">
-          {formatPrice(offer.launchPrice)}
+          {formatLaunchPrice()}
           <motion.span
             aria-hidden
             className="absolute inset-x-[-2px] top-1/2 h-[1.5px] origin-left bg-fg-muted"
@@ -42,9 +42,9 @@ export function PriceStrike() {
               shown: { scaleX: 1, transition: { duration: 0.55, ease: ease.glide, delay: 0.35 } },
             }}
           />
-          <span className="sr-only"> (launch price, not today&apos;s price)</span>
+          <span className="sr-only"> (the monthly price from launch, not today&apos;s price)</span>
         </p>
-        <p className="text-ui-sm text-fg-muted">At launch, Jan 1, 2027</p>
+        <p className="text-ui-sm text-fg-muted">Monthly from Jan 1, 2027</p>
       </div>
     </motion.div>
   );

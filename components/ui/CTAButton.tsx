@@ -2,7 +2,7 @@
 
 import { ButtonLink, type ButtonSize } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
-import { formatPrice, offer } from "@/lib/content/offer";
+import { formatLaunchPrice, formatPrice, offer } from "@/lib/content/offer";
 
 /**
  * "Join on Skool". Always reads the Skool checkout from config;
@@ -33,7 +33,7 @@ export function CTAButton({
       {withPrice && (
         <>
           <span className="font-semibold">{formatPrice(offer.foundingPrice)}</span>
-          <span className="line-through opacity-60">{formatPrice(offer.launchPrice)}</span>
+          <span className="line-through opacity-60">{formatLaunchPrice()}</span>
         </>
       )}
     </ButtonLink>
