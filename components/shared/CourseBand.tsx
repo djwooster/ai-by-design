@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
-import { formatMonthly, offer } from "@/lib/content/offer";
+import { formatPrice, offer } from "@/lib/content/offer";
 
 /** A blue band that points inner pages back at the course. */
 export function CourseBand({ placement, title, body }: { placement: string; title: string; body: string }) {
@@ -17,7 +17,7 @@ export function CourseBand({ placement, title, body }: { placement: string; titl
           <div className="flex flex-col items-start gap-3 md:items-end">
             <CTAButton placement={placement} size="lg" />
             <p className="text-ui-sm text-fg-secondary">
-              {formatMonthly()} · Founding bonuses for the first {offer.foundingSpots.total}, until {offer.foundingSpots.closes}
+              {formatPrice(offer.foundingPrice)} founding · {formatPrice(offer.launchPrice)} after {offer.foundingSpots.closes}
             </p>
           </div>
         </div>

@@ -5,10 +5,10 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { offerSection } from "@/lib/content/home";
-import { offer } from "@/lib/content/offer";
+import { formatPrice, offer } from "@/lib/content/offer";
 import { cx } from "@/lib/cx";
 
-/** Three steps divided by hairlines, then the membership ticket and the founding bonuses. */
+/** Three steps divided by hairlines, then the founding ticket, the price roadmap and the bonuses. */
 export function Offer() {
   const spots = offer.foundingSpots;
 
@@ -44,7 +44,7 @@ export function Offer() {
             <p className="mt-3 text-ui-sm text-fg-muted">
               {spots.remaining !== null
                 ? `${spots.remaining} of ${spots.total} founding spots left · closes ${spots.closes}`
-                : `Founding bonuses for the first ${spots.total} members · closes ${spots.closes}`}
+                : `For the first ${spots.total} founding members · closes ${spots.closes}`}
             </p>
 
             <ul className="mt-8 space-y-3 border-t border-line pt-6">
@@ -64,22 +64,58 @@ export function Offer() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.06}>
-          <div className="h-full rounded-2xl border border-line bg-surface p-6">
-            <p className="text-ui text-fg-secondary">Founding bonuses</p>
-            <p className="mt-0.5 text-ui-sm text-fg-muted">
-              First {spots.total} members · closes {spots.closes}
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {offer.foundingBonuses.map((perk) => (
-                <li key={perk} className="flex gap-3 text-ui text-fg">
-                  <GeoIcon name="plus" size={16} className="mt-0.5 text-accent-fg" />
-                  {perk}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+        <div className="flex flex-col gap-4">
+          <Reveal delay={0.06}>
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <p className="text-ui text-fg-secondary">Price roadmap</p>
+              <ol className="mt-5">
+                {offer.priceRoadmap.map((step, index) => (
+                  <li key={step.label} className="relative flex gap-4 pb-6 last:pb-0">
+                    {index < offer.priceRoadmap.length - 1 && (
+                      <span aria-hidden className="absolute top-3 left-[5px] h-full w-px bg-line-strong" />
+                    )}
+                    <span
+                      aria-hidden
+                      className={cx(
+                        "relative mt-1.5 size-[11px] shrink-0 rounded-full border",
+                        step.current ? "border-accent-fg bg-accent-fg" : "border-line-strong bg-surface",
+                      )}
+                    />
+                    <div className="flex flex-1 items-baseline justify-between gap-4">
+                      <div>
+                        <p className={cx("text-ui", step.current ? "text-fg" : "text-fg-secondary")}>
+                          {step.label}
+                          {step.current && <span className="sr-only"> (now)</span>}
+                        </p>
+                        <p className="mt-0.5 text-ui-sm text-fg-muted">{step.when}</p>
+                      </div>
+                      <p className="font-mono text-ui text-fg">
+                        {formatPrice(step.price)}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12} className="flex-1">
+            <div className="h-full rounded-2xl border border-line bg-surface p-6">
+              <p className="text-ui text-fg-secondary">Founding bonuses</p>
+              <p className="mt-0.5 text-ui-sm text-fg-muted">
+                First {spots.total} members · closes {spots.closes}
+              </p>
+              <ul className="mt-5 space-y-2.5">
+                {offer.foundingBonuses.map((perk) => (
+                  <li key={perk} className="flex gap-3 text-ui text-fg">
+                    <GeoIcon name="plus" size={16} className="mt-0.5 text-accent-fg" />
+                    {perk}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </Section>
   );

@@ -19,10 +19,10 @@ export type AdPage = {
 export const adPages: AdPage[] = [
   {
     slug: "ship-your-app",
-    label: "Founding members · $79/mo",
+    label: "Founding members · $99",
     promise: "Ship your app to the App Store. Built with Claude Code.",
     accent: "Claude Code.",
-    subline: "Learn the exact process I used to take FocusMode from idea to App Store review. $79 a month, with founding bonuses for the first 25 members.",
+    subline: "Learn the exact process I used to take FocusMode from idea to App Store review. $99 for the first 25 founding members, until December 31.",
     cta: { kind: "founding" },
     video: { src: null, length: "[TODO] 2 min" },
     points: [

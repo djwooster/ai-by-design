@@ -1,23 +1,34 @@
+export type PriceStep = {
+  label: string;
+  price: number;
+  when: string;
+  current?: boolean;
+};
+
 export const offer = {
   course: "Ship Your App with Claude Code",
   promise:
     "Design, build and ship a productivity iOS app to the App Store with Claude Code, following the AI by Design Method.",
-  cta: "Join on Skool",
-  /** Sits under the main buttons so the hop to Skool isn't a surprise. */
-  checkoutNote: "You'll check out on Skool, where the course and community live.",
+  cta: "Join free on Skool",
+  /** Sits under the main buttons: what's free, and what the $99 buys. */
+  checkoutNote: "The community is free. The course is a $99 one-time purchase inside it, $249 after Dec 31.",
 
   /** The Skool checkout. Until it's set, every founding CTA points at the offer section. */
   checkoutUrl: "https://www.skool.com/ai-by-design/about" as string | null,
 
-  /** Monthly Skool membership: every course, the community and the calls. DJ raises it as the course grows. */
-  price: 79,
+  /** One-time, bought inside the free Skool community: lifetime access to the course. */
+  foundingPrice: 99,
+  /** After Dec 31, or once the founding seats are gone. */
+  launchPrice: 249,
   currency: "USD",
   launchDate: "2027-01-01",
+  /** Module 1 opens on launchDate; the full course is live on this date. */
+  fullCourseDate: "2027-02-01",
 
   /**
-   * Founding bonuses: the first `total` members, until `closes`. `remaining`
-   * shows on the site only when it's a real number DJ has set from Skool;
-   * leave it null rather than guess.
+   * Founding seats: $99 and the bonuses for the first `total`, until `closes`.
+   * `remaining` shows on the site only when it's a real number DJ has set from
+   * Skool; leave it null rather than guess.
    */
   foundingSpots: {
     total: 25,
@@ -27,11 +38,16 @@ export const offer = {
 
   liveCallsPerWeek: 2,
 
+  priceRoadmap: [
+    { label: "Founding", price: 99, when: "Now through Dec 31 · first 25", current: true },
+    { label: "Launch", price: 249, when: "After Dec 31" },
+  ] satisfies PriceStep[],
+
   includes: [
-    "Ship Your App with Claude Code, and every course I add after it",
+    "Lifetime access to the course, in Skool",
     "2 live calls a week with DJ from Jan 1, 2027: Q&A, members' app reviews, live builds",
     "Every call recorded",
-    "The community in Skool",
+    "The community, free for everyone",
   ],
 
   /** For the first 25 founding members only. */
@@ -45,15 +61,10 @@ export const offer = {
   ],
 
   /** The short version, beside the buttons. */
-  guaranteeShort: "Cancel anytime · 30-day full refund",
+  guaranteeShort: "Full refund within 14 days",
   guarantee:
-    "Cancel anytime from Skool. If it isn't worth it, ask within 30 days and you get every dollar back. Join before January 1 and your 30 days start on January 1, when the course does.",
+    "Full refund within 14 days, no questions asked. Buy before January 1 and your 14 days start on January 1, when the course does.",
 };
-
-/** "$79/mo" */
-export function formatMonthly() {
-  return `${formatPrice(offer.price)}/mo`;
-}
 
 export function formatPrice(amount: number) {
   return new Intl.NumberFormat("en-US", {

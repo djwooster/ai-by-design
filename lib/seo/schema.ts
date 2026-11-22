@@ -45,15 +45,9 @@ export function homeSchema() {
         instructor: { "@id": `${origin}/#person` },
         offers: {
           "@type": "Offer",
-          price: offer.price,
+          price: offer.foundingPrice,
           priceCurrency: offer.currency,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: offer.price,
-            priceCurrency: offer.currency,
-            unitCode: "MON",
-          },
-          category: "Subscription",
+          category: "Founding member",
           availability: "https://schema.org/PreOrder",
           url: offer.checkoutUrl ?? `${origin}/#offer`,
         },

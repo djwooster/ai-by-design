@@ -1,4 +1,4 @@
-import { formatMonthly, offer } from "@/lib/content/offer";
+import { formatPrice, offer } from "@/lib/content/offer";
 
 export type Faq = { id: string; question: string; answer: string };
 
@@ -16,22 +16,22 @@ export const faq: Faq[] = [
   {
     id: "start",
     question: "When does the course start?",
-    answer: "January 1, 2027. The kickoff call, Module 1 and the live calls all start that day, and new modules release over the months after, so you build as the course does. Join before then and you're in the community now, with updates as it comes together.",
+    answer: "January 1, 2027. The kickoff call, Module 1 and the live calls all start that day, and the full course is live February 1. Join before then and you're in the community now, with updates as the course comes together.",
   },
   {
     id: "price",
-    question: "How much is it, and can I cancel?",
-    answer: `${formatMonthly()}, with every course included: ${offer.course} now, and every course I add after it. ${offer.guarantee}`,
+    question: "How much is it?",
+    answer: `The community is free. The course is ${formatPrice(offer.foundingPrice)}, one time, for the first ${offer.foundingSpots.total} founding members, with lifetime access and the founding bonuses. After December 31, or once those ${offer.foundingSpots.total} seats are gone, it's ${formatPrice(offer.launchPrice)}. ${offer.guarantee}`,
   },
   {
     id: "calls",
     question: "How do the live calls work?",
-    answer: `${offer.liveCallsPerWeek} calls a week in Skool from January 1, 2027: Q&A, members' app reviews and live builds. Every call is recorded, so you can catch up anytime.`,
+    answer: `${offer.liveCallsPerWeek} calls a week in Skool from January 1, 2027, for everyone who has the course: Q&A, members' app reviews and live builds. Every call is recorded, so you can catch up anytime.`,
   },
   {
     id: "skool",
-    question: "Why do I join on Skool?",
-    answer: "The course, the community and the live calls all live in Skool, so you join and pay there. One account for everything, and the app keeps you in the loop between calls.",
+    question: "How do I join?",
+    answer: `Join the AI by Design community on Skool. It's free and you're in right away. Then open the Classroom and unlock ${offer.course} for ${formatPrice(offer.foundingPrice)}. The course, the community and the calls all live there, in one account.`,
   },
   {
     id: "app",

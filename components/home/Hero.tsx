@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { hero } from "@/lib/content/home";
 import { phaseNumber, phases } from "@/lib/content/method";
-import { formatMonthly } from "@/lib/content/offer";
+import { formatPrice, offer } from "@/lib/content/offer";
 import { site } from "@/lib/content/site";
 
 /**
@@ -103,7 +103,7 @@ function CourseWindow() {
             ))}
           </ol>
           <p className="mt-4 px-3 text-[12px] text-fg-muted">
-            Live calls twice a week from Jan 1, 2027 · {formatMonthly()}
+            Live calls twice a week from Jan 1, 2027 · {formatPrice(offer.foundingPrice)} founding
           </p>
         </aside>
 

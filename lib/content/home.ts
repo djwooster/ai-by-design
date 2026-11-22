@@ -107,16 +107,16 @@ export const instructor = {
 
 export const offerSection = {
   badge: "Founding offer",
-  title: "Join early. Get the founding bonuses.",
-  accent: "founding bonuses",
+  title: "Join early. Pay the founding price.",
+  accent: "founding price",
   steps: [
     {
       name: "Join now",
-      body: "Join for $79 a month, every course included. The first 25 members get the founding bonuses, until December 31.",
+      body: "Join the community on Skool for free, then unlock the course for $99, one time. It goes to $249 after December 31, or once the 25 founding seats are gone.",
     },
     {
       name: "Start January 1, 2027",
-      body: "The kickoff call, Module 1 and the live calls twice a week all start January 1. New modules release over the months after.",
+      body: "The kickoff call, Module 1 and the live calls twice a week all start January 1. The full course is live February 1.",
     },
     {
       name: "Ship your app",
