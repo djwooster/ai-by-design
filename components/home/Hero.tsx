@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { hero } from "@/lib/content/home";
 import { phaseNumber, phases } from "@/lib/content/method";
-import { formatPrice, offer } from "@/lib/content/offer";
+import { formatMonthly } from "@/lib/content/offer";
 import { site } from "@/lib/content/site";
 
 /**
@@ -103,14 +103,15 @@ function CourseWindow() {
             ))}
           </ol>
           <p className="mt-4 px-3 text-[12px] text-fg-muted">
-            Live calls twice a week from Jan 1, 2027 · {formatPrice(offer.foundingPrice)} founding
+            Live calls twice a week from Jan 1, 2027 · {formatMonthly()}
           </p>
         </aside>
 
         <div className="relative bg-canvas p-4 md:p-6">
-          {/* [TODO: video] the intro; the build animation stands in as its poster */}
+          {/* The build animation stands in for the intro video; the play pill appears once it exists. */}
           <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-xl border border-line bg-surface pt-6 pb-20 md:min-h-[560px]">
             <BuildMorph className="w-full" maxHeight={460} />
+            {hero.introVideo && (
             <div className="absolute inset-x-0 bottom-5 flex justify-center">
               <span className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-canvas/90 py-1.5 pr-5 pl-1.5 backdrop-blur">
                 <span className="flex size-9 items-center justify-center rounded-full bg-fg text-canvas">
@@ -119,9 +120,10 @@ function CourseWindow() {
                   </svg>
                 </span>
                 <span className="text-ui text-fg">Watch the intro</span>
-                <span className="text-ui text-fg-muted">{hero.videoLength}</span>
+                <span className="text-ui text-fg-muted">{hero.introVideo.length}</span>
               </span>
             </div>
+            )}
           </div>
         </div>
       </div>

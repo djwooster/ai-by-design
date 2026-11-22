@@ -2,7 +2,7 @@
 
 import { ButtonLink, type ButtonSize } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
-import { formatLaunchPrice, formatPrice, offer } from "@/lib/content/offer";
+import { formatMonthly, offer } from "@/lib/content/offer";
 
 /**
  * "Join on Skool". Always reads the Skool checkout from config;
@@ -17,7 +17,7 @@ export function CTAButton({
   /** Where the button sits, for the click event: "header", "hero", "final"… */
   placement: string;
   size?: ButtonSize;
-  /** Adds the founding price and the struck-through launch price after the label. */
+  /** Adds the monthly price after the label. */
   withPrice?: boolean;
   className?: string;
 }) {
@@ -32,8 +32,7 @@ export function CTAButton({
       {offer.cta}
       {withPrice && (
         <>
-          <span className="font-semibold">{formatPrice(offer.foundingPrice)}</span>
-          <span className="line-through opacity-60">{formatLaunchPrice()}</span>
+          <span className="font-semibold">{formatMonthly()}</span>
         </>
       )}
     </ButtonLink>

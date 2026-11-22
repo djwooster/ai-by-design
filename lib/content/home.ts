@@ -32,7 +32,8 @@ export const hero = {
   headline: ["Ship your app to the App Store.", "Built with Claude Code."],
   subline:
     "I design, build and ship real software with AI. My app is in App Store review right now. Become a founding member and learn the exact process I used.",
-  videoLength: "[TODO: 0:00]",
+  /** The intro video. The "Watch the intro" pill stays hidden until it exists. */
+  introVideo: null as { src: string; length: string } | null, // [TODO: video]
   trust: ["2 live calls a week", "Starts Jan 1, 2027"],
 };
 
@@ -106,26 +107,21 @@ export const instructor = {
 
 export const offerSection = {
   badge: "Founding offer",
-  title: "Join early. Pay the founding price.",
-  accent: "founding price",
+  title: "Join early. Get the founding bonuses.",
+  accent: "founding bonuses",
   steps: [
     {
       name: "Join now",
-      body: "Become a founding member for one payment of $99. From January 1, membership is $79 a month.",
+      body: "Join for $79 a month, every course included. The first 25 members get the founding bonuses, until December 31.",
     },
     {
       name: "Start January 1, 2027",
-      body: "The course opens in Skool and the live calls begin, twice a week.",
+      body: "The kickoff call, Module 1 and the live calls twice a week all start January 1. New modules release over the months after.",
     },
     {
       name: "Ship your app",
       body: "Work through the six phases with me and the community until your app is submitted to the App Store.",
     },
-  ],
-  perks: [
-    "Lifetime membership for one payment: every future course, the community and the calls",
-    "[TODO: confirm] A say in the curriculum while it's being built",
-    "[TODO: confirm] First access to every new module",
   ],
 };
 

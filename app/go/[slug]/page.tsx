@@ -11,7 +11,7 @@ import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { Pill } from "@/components/ui/Pill";
 import { adPages, getAdPage, type AdPage } from "@/lib/content/ads";
-import { formatLaunchPrice, formatPrice, offer } from "@/lib/content/offer";
+import { formatMonthly, offer } from "@/lib/content/offer";
 import { cx } from "@/lib/cx";
 
 type Params = PageProps<"/go/[slug]">["params"];
@@ -102,8 +102,7 @@ function Action({ page, placement }: { page: AdPage; placement: "top" | "bottom"
       <>
         <CTAButton placement={`go-${page.slug}-${placement}`} size="lg" withPrice />
         <p className="mt-4 text-ui-sm text-fg-muted">
-          {formatPrice(offer.foundingPrice)} for the first {offer.foundingSpots.total} members ·{" "}
-          {formatLaunchPrice()} from Jan 1 · Full refund if it doesn&apos;t launch
+          {formatMonthly()} · Founding bonuses for the first {offer.foundingSpots.total} · {offer.guaranteeShort}
         </p>
       </>
     );

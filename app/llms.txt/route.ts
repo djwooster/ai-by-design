@@ -1,6 +1,6 @@
 import { faq } from "@/lib/content/faq";
 import { phases } from "@/lib/content/method";
-import { formatLaunchPrice, formatPrice, offer } from "@/lib/content/offer";
+import { formatMonthly, offer } from "@/lib/content/offer";
 import { posts } from "@/lib/content/posts";
 import { products } from "@/lib/content/products";
 import { focusModeStatusLabel, focusModeStatus } from "@/lib/content/proof";
@@ -18,7 +18,7 @@ export function GET() {
     "",
     "## The course",
     "",
-    `- [${offer.course}](${url("/")}): ${formatPrice(offer.foundingPrice)} once for the first ${offer.foundingSpots.total} founding members (lifetime membership, every future course included), then ${formatLaunchPrice()} from January 1, 2027.`,
+    `- [${offer.course}](${url("/")}): ${formatMonthly()} Skool membership with every course included; founding bonuses for the first ${offer.foundingSpots.total} members until December 31, 2026. Starts January 1, 2027.`,
     `- Includes: ${offer.includes.join("; ")}.`,
     `- Guarantee: ${offer.guarantee}`,
     `- The Method, six phases: ${phases.map((phase) => phase.name).join(", ")}.`,

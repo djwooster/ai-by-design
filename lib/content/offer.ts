@@ -1,12 +1,3 @@
-export type PriceStep = {
-  label: string;
-  price: number | null;
-  /** After the price, e.g. "/mo". */
-  per?: string;
-  when: string;
-  current?: boolean;
-};
-
 export const offer = {
   course: "Ship Your App with Claude Code",
   promise:
@@ -18,43 +9,50 @@ export const offer = {
   /** The Skool checkout. Until it's set, every founding CTA points at the offer section. */
   checkoutUrl: "https://www.skool.com/ai-by-design/about" as string | null,
 
-  /** One payment for lifetime membership: this course, every future course, the community and the calls. */
-  foundingPrice: 99,
-  /** Monthly, for everyone who joins from launch day. */
-  launchPrice: 79,
+  /** Monthly Skool membership: every course, the community and the calls. DJ raises it as the course grows. */
+  price: 79,
   currency: "USD",
   launchDate: "2027-01-01",
 
   /**
-   * Founding spots. `remaining` shows on the site only when it's a real number
-   * DJ has set from Skool; leave it null rather than guess.
+   * Founding bonuses: the first `total` members, until `closes`. `remaining`
+   * shows on the site only when it's a real number DJ has set from Skool;
+   * leave it null rather than guess.
    */
   foundingSpots: {
-    total: 150,
+    total: 25,
+    closes: "Dec 31",
     remaining: null as number | null,
   },
 
   liveCallsPerWeek: 2,
 
-  priceRoadmap: [
-    { label: "Founding", price: 99, when: "One payment · first 150 members", current: true },
-    { label: "Membership", price: 79, per: "/mo", when: "From Jan 1, 2027" },
-  ] satisfies PriceStep[],
-
   includes: [
-    "The self-paced course and community in Skool",
-    "Every future course, included for life",
+    "Ship Your App with Claude Code, and every course I add after it",
     "2 live calls a week with DJ from Jan 1, 2027: Q&A, members' app reviews, live builds",
     "Every call recorded",
+    "The community in Skool",
   ],
 
+  /** For the first 25 founding members only. */
+  foundingBonuses: [
+    "1:1 app plan call",
+    "Personal review of your App Store listing before you submit",
+    "Priority feedback on calls",
+    "Starter code",
+    "App Store submission checklist",
+    "Design checklist",
+  ],
+
+  /** The short version, beside the buttons. */
+  guaranteeShort: "Cancel anytime · 30-day full refund",
   guarantee:
-    "If the course doesn't launch, you get every dollar back. Once it does, you have 14 days to ask for a full refund, no questions asked.",
+    "Cancel anytime from Skool. If it isn't worth it, ask within 30 days and you get every dollar back. Join before January 1 and your 30 days start on January 1, when the course does.",
 };
 
-/** "$79/mo": the membership price after launch. */
-export function formatLaunchPrice() {
-  return `${formatPrice(offer.launchPrice)}/mo`;
+/** "$79/mo" */
+export function formatMonthly() {
+  return `${formatPrice(offer.price)}/mo`;
 }
 
 export function formatPrice(amount: number) {

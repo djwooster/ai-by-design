@@ -3,7 +3,7 @@ import { WordsIn } from "@/components/motion/WordsIn";
 import { Container } from "@/components/ui/Container";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { finalCta } from "@/lib/content/home";
-import { formatPrice, offer } from "@/lib/content/offer";
+import { formatMonthly, offer } from "@/lib/content/offer";
 
 export function FinalCta() {
   return (
@@ -14,7 +14,7 @@ export function FinalCta() {
           <p className="mt-5 text-lede text-fg-secondary">{finalCta.body}</p>
           <CTAButton placement="final" size="lg" className="mt-9" />
           <p className="mt-4 text-ui-sm text-fg-muted">
-            {formatPrice(offer.foundingPrice)} founding · Checkout on Skool · Full refund if it doesn&apos;t launch
+            {formatMonthly()} · Founding bonuses for the first {offer.foundingSpots.total} · {offer.guaranteeShort}
           </p>
         </Reveal>
       </Container>

@@ -84,7 +84,7 @@ async function Lesson({ params }: { params: Params }) {
         <CourseBand
           placement="email-course-day-5"
           title="Ready to take it all the way to the App Store?"
-          body="The course takes you through all six phases, with two live calls a week. Founding members pay $99."
+          body="The course takes you through all six phases, with two live calls a week. $79 a month, every course included."
         />
       )}
     </>
